@@ -4,8 +4,8 @@ Aplicación web instalable (celular, Mac y Linux) con dos secciones:
 - **Médicos**: visitas periódicas y pacientes referidos al servicio de oxigenoterapia.
 - **Pacientes**: seguimiento de pacientes con concentradores de oxígeno y CPAP, en alquiler o venta, y adherencia al tratamiento.
 
-- Aplicación: https://cesarmariano.github.io/cesarmariano/visitas-alveon/
-- Instalación en otros dispositivos (enlace, QR e instrucciones): https://cesarmariano.github.io/cesarmariano/visitas-alveon/instalar.html
+- Aplicación: https://alveoncesar.github.io/alveon/visitas-alveon/
+- Instalación en otros dispositivos (enlace, QR e instrucciones): https://alveoncesar.github.io/alveon/visitas-alveon/instalar.html
 
 ## Funciones – Médicos
 - **Nuevo médico** (asistente paso a paso): nombre, especialidad, institución, provincia, ciudad, dirección, celular de WhatsApp (una única vez), fecha de la última visita, pacientes referidos (total acumulado), próxima visita programada y notas.
@@ -34,13 +34,13 @@ Los datos de pacientes son datos de salud: se guardan sólo en los dispositivos 
 ## Puesta en marcha
 
 ### 1. Publicar en GitHub Pages (una sola vez)
-Repositorio → **Settings** → **Pages** → *Build and deployment* → Source: **Deploy from a branch** → Branch: `claude/agente-visitas-medicas-n19ccr`, carpeta `/ (root)` → **Save**.
+Repositorio → **Settings** → **Pages** → *Build and deployment* → Source: **Deploy from a branch** → Branch: `main`, carpeta `/ (root)` → **Save**.
 
 ### 2. Conectar Google Drive (una sola vez)
 1. Ingresar a https://console.cloud.google.com/ y crear un proyecto (por ejemplo, "Visitas Alveon").
 2. **APIs y servicios → Biblioteca**: habilitar **Google Drive API**.
 3. **Pantalla de consentimiento de OAuth** (Google Auth Platform): tipo *Externo*, nombre de la aplicación, correo de soporte. En **Público / Usuarios de prueba**, agregar la propia cuenta de Gmail.
-4. **Credenciales → Crear credenciales → ID de cliente de OAuth** → tipo *Aplicación web*. En **Orígenes autorizados de JavaScript** agregar `https://cesarmariano.github.io`.
+4. **Credenciales → Crear credenciales → ID de cliente de OAuth** → tipo *Aplicación web*. En **Orígenes autorizados de JavaScript** agregar `https://alveoncesar.github.io`.
 5. Copiar el **ID de cliente** (termina en `.apps.googleusercontent.com`). No es una contraseña: puede cargarse en `config.js` o en **Ajustes** de la aplicación.
 6. En cada dispositivo: **Ajustes → Conectar Google Drive** e ingresar con la misma cuenta.
 
