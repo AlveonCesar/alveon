@@ -1104,13 +1104,39 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); evento
 window.addEventListener('appinstalled', () => { eventoInstalar = null; toast('Aplicación instalada.'); });
 
 function bannerInstalar() {
-  if (instalada() || !eventoInstalar) return '';
+  const mudanza = bannerMudanza();
+  // Si la aplicación se mudó, no se ofrece instalar la dirección anterior.
+  if (mudanza || instalada() || !eventoInstalar) return mudanza;
   return `<div class="card banner"><span>Instale la aplicación en este dispositivo para abrirla con un toque.</span>
     <button class="btn primary" id="btn-instalar">Instalar</button></div>`;
 }
 function conectarInstalar() {
   const b = $('#btn-instalar');
   if (b) b.onclick = async () => { eventoInstalar.prompt(); await eventoInstalar.userChoice; eventoInstalar = null; irInicio(); };
+  const sy = $('#mz-sync');
+  if (sy) sy.onclick = async () => { await sincronizar(true); irInicio(); };
+}
+
+/* Aviso de mudanza: sólo aparece si config.js indica una dirección nueva (ALVEON_CONFIG.mudanza).
+   La versión anterior sigue funcionando para que cada dispositivo guarde sus datos en Drive antes de cambiar. */
+function bannerMudanza() {
+  const url = (window.ALVEON_CONFIG || {}).mudanza;
+  if (!url) return '';
+  const paso1 = local.driveConectado
+    ? `Guarde sus datos en Google Drive. Última sincronización: <b>${local.ultimaSync ? new Date(local.ultimaSync).toLocaleString('es-AR') : 'nunca'}</b>.
+       <button class="btn" id="mz-sync" style="margin-top:8px">Sincronizar ahora</button>`
+    : 'Guarde sus datos: conecte Google Drive en <b>Ajustes</b>, o use <b>Ajustes → Exportar copia</b> e impórtela en la nueva dirección.';
+  return `<div class="card mudanza">
+    <h2>La aplicación cambió de dirección</h2>
+    <p>Nueva dirección: <a href="${esc(url)}">${esc(url)}</a></p>
+    <ol>
+      <li>${paso1}</li>
+      <li>Abra la nueva dirección e instale la aplicación desde allí.</li>
+      <li>En la nueva dirección, vaya a <b>Ajustes → Conectar Google Drive</b> con la misma cuenta: sus médicos y pacientes se descargan solos.</li>
+      <li>Cuando vea sus datos en la nueva dirección, elimine el ícono anterior.</li>
+    </ol>
+    <a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Abrir la nueva dirección</a>
+  </div>`;
 }
 
 /* ---------- Ajustes ---------- */

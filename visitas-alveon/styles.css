@@ -227,3 +227,7 @@ input[type="date"].field, input[type="time"].field, input[type="month"].field {
 /* En las grillas de dos columnas, permitir que los campos se achiquen en lugar de desbordar. */
 .grid2 > *, .form-row { min-width: 0; }
 .grid2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.mudanza { border: 2px solid var(--warn); background: rgba(161,92,0,.06); }
+.mudanza ol { padding-left: 20px; margin: 8px 0 14px; }
+.mudanza li { margin-bottom: 8px; }
+.mudanza a:not(.btn) { word-break: break-all; color: var(--brand); font-weight: 600; }
