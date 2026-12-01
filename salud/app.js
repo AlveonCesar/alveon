@@ -558,7 +558,7 @@ pasos=PASOS
 kcal=ENERGÍA ACTIVA</pre>
           Para la fecha use la variable <b>Fecha actual</b>, toque sobre ella → <b>Formato de fecha: Personalizado</b> → <b>yyyy-MM-dd</b>.</li>
         <li>Agregue <b>Copiar al portapapeles</b> y, al final, <b>Mostrar notificación</b> con el texto <b>Datos copiados: abra Alveon Salud y toque Pegar datos del iPhone</b>.
-          (No use "Abrir URL": abriría Safari, que en el iPhone guarda los datos por separado del ícono instalado.)</li>
+          (No use "Abrir URL": abriría el navegador, que en el iPhone guarda los datos por separado del ícono instalado.)</li>
       </ol>
       <h2>Uso diario</h2>
       <ol>
